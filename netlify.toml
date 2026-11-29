@@ -1,0 +1,7 @@
+# CamTrap Sentinel: the dashboard in frontend/ is plain HTML/CSS/JS with no
+# build step, so Netlify publishes that folder as-is.
+# Note: the dashboard's data comes from the Python FastAPI backend
+# (backend/camtrap, `python -m camtrap serve`), which is not part of this
+# static deploy.
+[build]
+  publish = "frontend"
