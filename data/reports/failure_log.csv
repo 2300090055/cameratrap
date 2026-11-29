@@ -1,0 +1,22 @@
+image_id,site,condition,kind,expected,observed,confidence,status,flags,config,classifier
+S06_0001,S06,night,ABSTAINED_WRONG (caught),leopard,impala,0.453,review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0003,S06,occlusion,ABSTAINED_WRONG (caught),pangolin,impala,0.7058,review,occlusion,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0004,S06,occlusion,ABSTAINED_WRONG (caught),pangolin,leopard,0.3545,review,,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0005,S06,blur,ABSTAINED_WRONG (caught),pangolin,impala,0.569,review,blur,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0006,S06,blur,ABSTAINED_WRONG (caught),wild_dog,impala,0.7929,review,blur,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0007,S06,night,DEGRADED_MISS_ROUTED_TO_REVIEW,wild_dog,,0.0,empty_review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0011,S06,night,DEGRADED_MISS_ROUTED_TO_REVIEW,impala,,0.0,empty_review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0020,S06,night,DEGRADED_MISS_ROUTED_TO_REVIEW,elephant,,0.0,empty_review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0041,S06,night,ABSTAINED_WRONG (caught),elephant,leopard,0.657,review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S06_0062,S06,blur,ABSTAINED_WRONG (caught),leopard,impala,0.8852,review,blur,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0002,S07,night,ABSTAINED_WRONG (caught),leopard,wild_dog,0.5254,review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0003,S07,day,ABSTAINED_WRONG (caught),pangolin,leopard,0.4285,review,,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0005,S07,day,ABSTAINED_WRONG (caught),pangolin,warthog,0.3613,review,,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0006,S07,night,DEGRADED_MISS_ROUTED_TO_REVIEW,wild_dog,,0.0,empty_review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0007,S07,day,ABSTAINED_WRONG (caught),wild_dog,leopard,0.9744,review,,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0044,S07,night,ABSTAINED_WRONG (caught),wild_dog,warthog,0.3936,review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0050,S07,occlusion,ABSTAINED_WRONG (caught),impala,warthog,0.4684,review,occlusion,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0068,S07,night,DEGRADED_MISS_ROUTED_TO_REVIEW,impala,,0.0,empty_review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0092,S07,occlusion,ABSTAINED_WRONG (caught),wild_dog,warthog,0.3889,review,occlusion,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0095,S07,blur,ABSTAINED_WRONG (caught),pangolin,impala,0.5469,review,blur,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e
+S07_0098,S07,night,DEGRADED_MISS_ROUTED_TO_REVIEW,impala,,0.0,empty_review,night,d7eec1a4c912,linear_probe@1c9e27a98f8bcb3e

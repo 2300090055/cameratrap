@@ -1,0 +1,28 @@
+{
+ "app": "1.0.0-cp1",
+ "classifier": "linear_probe",
+ "checksum": "92ce6f7c658bafc8",
+ "detector": "lightweight-bgsub-v1",
+ "config": {
+  "detector_backend": "auto",
+  "det_conf_threshold": 0.3,
+  "min_box_area_frac": 0.004,
+  "diff_threshold": 34.0,
+  "classifier_approach": "auto",
+  "abstain_threshold": 0.55,
+  "rare_abstain_threshold": 0.7,
+  "rare_candidate_p": 0.1,
+  "rare_always_review": true,
+  "night_brightness": 55.0,
+  "blur_laplacian_var": 5.0,
+  "occlusion_frac": 0.22,
+  "manual_seconds_per_image": 7.5,
+  "verify_seconds_per_image": 2.0,
+  "seed": 1337,
+  "extra": {}
+ },
+ "config_fingerprint": "d7eec1a4c912",
+ "feature_version": "crop-embed-v1",
+ "corpus_sha256": "fbe855e663d586d997692a73c36f7c8a7569ee4b8840d7eb85b529c492211ca7",
+ "run_id": "run-20261129-222546"
+}

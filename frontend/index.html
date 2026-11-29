@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CamTrap Sentinel · CP1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316a34a'/><circle cx='16' cy='17' r='7' fill='none' stroke='white' stroke-width='3'/><circle cx='16' cy='17' r='2.5' fill='white'/></svg>" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><rect x="6" y="10" width="20" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="17" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="11" y="7" width="10" height="3" rx="1.5" fill="#fff"/></svg></div>
+      <div><div class="brand-name">CamTrap Sentinel</div><div class="brand-sub">Capstone I · O1 + O2</div></div>
+    </div>
+    <nav class="nav">
+      <a href="#overview" data-page="overview"><span class="ni">◎</span>Overview</a>
+      <a href="#analyze" data-page="analyze"><span class="ni">⌖</span>Analyze images</a>
+      <a href="#reference" data-page="reference"><span class="ni">▤</span>O2 reference &amp; metrics</a>
+      <a href="#assurance" data-page="assurance"><span class="ni">⛨</span>Assurance &amp; failures</a>
+      <a href="#evidence" data-page="evidence"><span class="ni">☰</span>Evidence &amp; manifest</a>
+      <a href="#reports" data-page="reports"><span class="ni">⇩</span>Reports</a>
+      <a href="#settings" data-page="settings"><span class="ni">⚙</span>Settings &amp; telemetry</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="health" id="healthBox"><span class="dot"></span><span id="healthText">Connecting…</span></div>
+      <button class="btn ghost sm" id="themeToggle" title="Toggle theme">◐ Theme</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="btn ghost sm menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div>
+        <h1 id="pageTitle">Overview</h1>
+        <div class="crumb" id="pageSub">Camera-Trap Species Detection for Wildlife Conservation</div>
+      </div>
+      <div class="topbar-actions">
+        <span class="chip mono" id="cfgChip" title="Active config fingerprint">cfg —</span>
+        <span class="chip mono" id="modelChip" title="Accepted model bundle">model —</span>
+      </div>
+    </header>
+
+    <!-- ============================ OVERVIEW ============================ -->
+    <section class="page" id="page-overview">
+      <div class="banner" id="guardBanner" hidden></div>
+      <div class="hero card">
+        <div>
+          <div class="eyebrow">CP1 vertical slice</div>
+          <h2>Filter empty frames, classify species, and measure the time rangers save.</h2>
+          <p class="muted">MegaDetector-style empty-frame filter (O1) → crops of detected animals → fine-tuned species classifier reference (O2), with abstention for rare, novel and degraded scenes so nothing fails silently.</p>
+          <div class="row gap wrap">
+            <button class="btn primary" data-action="reproduce">▶ Run reference reproduction</button>
+            <a class="btn" href="#analyze">⌖ Analyze images</a>
+            <button class="btn" data-action="quick-sample">✦ Try a synthetic sample</button>
+          </div>
+        </div>
+        <div class="pipeline">
+          <div class="pstep"><b>Ingest</b><small>manifest + gates</small></div><i>→</i>
+          <div class="pstep"><b>Quality</b><small>night · blur</small></div><i>→</i>
+          <div class="pstep accent"><b>O1 filter</b><small>empty / animal</small></div><i>→</i>
+          <div class="pstep accent"><b>O2 classifier</b><small>species + OOD</small></div><i>→</i>
+          <div class="pstep"><b>Decision</b><small>auto · review</small></div>
+        </div>
+      </div>
+      <div class="job card" id="jobCard" hidden>
+        <div class="row between"><b id="jobTitle">Job</b><span id="jobPct" class="mono">0%</span></div>
+        <div class="progress"><div id="jobBar"></div></div>
+        <div class="muted small" id="jobMsg"></div>
+      </div>
+      <div class="kpis" id="kpiGrid"><div class="empty-state">No reference run yet. Click <b>Run reference reproduction</b> (≈40 s on CPU).</div></div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>Per-class recall (AC-3 unseen sites)</h3><span class="muted small">bars = recall · whiskers = 95% CI · ★ rare</span></div><div id="ovRecall" class="chart"></div></div>
+        <div class="card"><div class="card-h"><h3>Review workload</h3><span class="muted small">manual vs. assisted</span></div><div id="ovTime" class="chart"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>Condition slices</h3><span class="muted small">critical scenes reported separately (NFR-4)</span></div><div id="ovCond"></div></div>
+        <div class="card"><div class="card-h"><h3>Activity</h3><button class="btn ghost sm" data-action="refresh-telemetry">↻</button></div><ul class="events" id="ovEvents"></ul></div>
+      </div>
+    </section>
+
+    <!-- ============================ ANALYZE ============================ -->
+    <section class="page" id="page-analyze" hidden>
+      <div class="grid3">
+        <div class="card">
+          <div class="card-h"><h3>Upload camera-trap images</h3></div>
+          <label class="drop" id="dropZone">
+            <input type="file" id="fileInput" accept="image/*" multiple hidden />
+            <div class="drop-ic">⇪</div>
+            <div><b>Drop images here</b> or click to browse</div>
+            <div class="muted small">JPG/PNG · up to 200 per batch · ≥5 frames from one camera enables its background model</div>
+          </label>
+          <div class="row gap mt">
+            <select id="uploadSite" class="input"><option value="">Camera / site (optional)</option></select>
+            <button class="btn primary" id="uploadBtn" disabled>Analyze 0 files</button>
+          </div>
+          <div class="file-list" id="fileList"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Generate a controlled sample</h3></div>
+          <p class="muted small">Renders a synthetic frame with known ground truth plus 8 empty reference frames from the same camera.</p>
+          <div class="form">
+            <label>Species<select id="sSpecies" class="input"></select></label>
+            <label>Condition<select id="sCondition" class="input"></select></label>
+            <label>Site<select id="sSite" class="input"></select></label>
+            <label>Count<input id="sCount" class="input" type="number" min="1" max="24" value="4" /></label>
+          </div>
+          <button class="btn primary mt" id="sampleBtn">✦ Generate &amp; analyze</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Run a fixture camera</h3></div>
+          <p class="muted small">Analyze real frames from one fixture site (ground truth attached) — S06/S07 are the reserved unseen acceptance sites.</p>
+          <div class="form">
+            <label>Site<select id="fSite" class="input"></select></label>
+            <label>Frames<input id="fLimit" class="input" type="number" min="5" max="100" value="30" /></label>
+          </div>
+          <button class="btn primary mt" id="fixtureBtn">▶ Analyze site</button>
+        </div>
+      </div>
+
+      <div class="card" id="batchPanel" hidden>
+        <div class="card-h wrap">
+          <div><h3 id="batchTitle">Batch</h3><div class="muted small" id="batchMeta"></div></div>
+          <div class="row gap wrap">
+            <div class="seg" id="statusFilter">
+              <button class="on" data-f="all">All</button><button data-f="auto">Auto</button><button data-f="review">Review</button><button data-f="empty">Empty</button><button data-f="empty_review">Empty?</button>
+            </div>
+            <button class="btn sm" data-export="csv">⇩ CSV</button>
+            <button class="btn sm" data-export="json">⇩ JSON</button>
+            <button class="btn sm" data-export="megadetector">⇩ MegaDetector JSON</button>
+            <button class="btn sm danger" id="deleteBatch">🗑 Delete</button>
+          </div>
+        </div>
+        <div class="stats" id="batchStats"></div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Batch history</h3><button class="btn ghost sm" id="refreshBatches">↻ Refresh</button></div>
+        <div class="table-wrap"><table class="tbl" id="batchTable"><thead><tr><th>Batch</th><th>Created</th><th>Source</th><th>Images</th><th>Statuses</th><th>Time saved</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============================ REFERENCE ============================ -->
+    <section class="page" id="page-reference" hidden>
+      <div class="card">
+        <div class="card-h wrap">
+          <div><h3>One-command reference reproduction (FR-2)</h3><div class="muted small">fixtures → manifest → O1 → crops of detected animals → train 2 approaches → select on S05 → evaluate on unseen S06/S07 → oracle → latency trials</div></div>
+          <button class="btn primary" data-action="reproduce">▶ Run reproduction</button>
+        </div>
+        <div class="row gap wrap" id="runMeta"></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>Approach comparison (validation site S05)</h3></div><div id="cmpTable"></div><div class="muted small mt" id="cmpRule"></div></div>
+        <div class="card"><div class="card-h"><h3>Both approaches on AC-3 test sites</h3></div><div id="cmpTest"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>Per-class AP and recall</h3><span class="muted small" id="mapLabel"></span></div><div id="apChart" class="chart"></div></div>
+        <div class="card"><div class="card-h"><h3>Confusion matrix</h3><span class="muted small">rows = truth · cols = prediction</span></div><div id="confusion" class="confusion"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>Empty-frame filter (O1)</h3></div><div id="emptyBox"></div></div>
+        <div class="card"><div class="card-h"><h3>Latency (KPI-6) · warmed, monotonic clock</h3></div><div id="latChart" class="chart"></div></div>
+      </div>
+      <div class="card"><div class="card-h"><h3>Rare-species recall by condition</h3><span class="muted small">KPI-1 slices — the long-tail gap CP2 (O3) must close</span></div><div id="rareCond"></div></div>
+    </section>
+
+    <!-- ============================ ASSURANCE ============================ -->
+    <section class="page" id="page-assurance" hidden>
+      <div class="card">
+        <div class="card-h wrap">
+          <div><h3>Mandatory negative-test &amp; recovery campaign</h3><div class="muted small">NT-1 … NT-5 · each restores the accepted bundle, verifies its checksum and reruns the scene class</div></div>
+          <button class="btn primary" id="runNT">▶ Run negative tests</button>
+        </div>
+        <div class="nt-grid" id="ntGrid"><div class="empty-state">Not run yet.</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><h3>Degraded mode &amp; recovery drill</h3></div>
+          <p class="muted small">Simulate a model fault: the system drops to <b>detection-only</b> mode (every animal frame is routed to manual review) and recovers by restoring the checksum-verified bundle.</p>
+          <div class="row gap wrap">
+            <button class="btn danger" id="faultBtn">⚡ Simulate model fault</button>
+            <button class="btn primary" id="restoreBtn">⟲ Restore accepted bundle</button>
+          </div>
+          <pre class="code mt" id="drillOut">—</pre>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Operational safety (test sites)</h3></div>
+          <div id="safetyBox"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h wrap"><h3>Failure log</h3>
+          <div class="row gap"><select id="flKind" class="input sm"><option value="">All kinds</option></select><select id="flCond" class="input sm"><option value="">All conditions</option></select></div>
+        </div>
+        <div class="table-wrap"><table class="tbl" id="flTable"><thead><tr><th></th><th>Image</th><th>Site</th><th>Condition</th><th>Kind</th><th>Expected</th><th>Observed</th><th>Conf.</th><th>Status</th><th>Flags</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============================ EVIDENCE ============================ -->
+    <section class="page" id="page-evidence" hidden>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><h3>Evidence manifest</h3><div class="row gap"><button class="btn sm" id="verifyBtn">✓ Verify SHA-256</button><button class="btn sm" id="validateBtn">⛨ Validate corpus</button></div></div>
+          <div id="manifestMeta" class="kv"></div>
+          <pre class="code mt" id="verifyOut" hidden></pre>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>CP1 documents</h3><span class="muted small">charter artefacts (D1)</span></div>
+          <div class="doc-list" id="docList"></div>
+        </div>
+      </div>
+      <div class="card" id="docViewer" hidden>
+        <div class="card-h"><h3 id="docTitle"></h3><button class="btn ghost sm" id="closeDoc">✕ Close</button></div>
+        <article class="md" id="docBody"></article>
+      </div>
+      <div class="card">
+        <div class="card-h wrap"><h3>Manifest items</h3>
+          <div class="seg" id="splitFilter"><button class="on" data-s="">All</button><button data-s="train">Train</button><button data-s="val">Val</button><button data-s="test">Test (AC-3)</button></div>
+        </div>
+        <div class="table-wrap tall"><table class="tbl" id="manTable"><thead><tr><th></th><th>ID</th><th>Site</th><th>Split</th><th>Condition</th><th>Labels</th><th>SHA-256</th><th>Used by</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============================ REPORTS ============================ -->
+    <section class="page" id="page-reports" hidden>
+      <div class="card">
+        <div class="card-h wrap"><div><h3>CP1 evidence pack</h3><div class="muted small">Markdown + HTML report, per-class CSV, failure log CSV, KPI baseline and resource profile</div></div>
+          <button class="btn primary" id="genReports">⎙ Generate reports</button></div>
+        <div class="table-wrap"><table class="tbl" id="repTable"><thead><tr><th>File</th><th>Size</th><th>Modified</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>Frozen KPI baseline for CP2</h3></div><div id="baselineBox"></div></div>
+        <div class="card"><div class="card-h"><h3>Resource profile (AC-4)</h3></div><div id="resBox" class="kv"></div></div>
+      </div>
+    </section>
+
+    <!-- ============================ SETTINGS ============================ -->
+    <section class="page" id="page-settings" hidden>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><h3>Pipeline configuration</h3><span class="chip mono" id="cfgFp"></span></div>
+          <form id="cfgForm" class="form cfg"></form>
+          <div class="row gap mt"><button class="btn primary" id="saveCfg">Save configuration</button><button class="btn" id="resetCfg">Reset defaults</button></div>
+          <div class="muted small mt">Changing the config changes the fingerprint; the AC-4 frozen envelope requires re-running the reference after changes.</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Telemetry</h3><button class="btn ghost sm" data-action="refresh-telemetry">↻</button></div>
+          <div id="telBox" class="kv"></div>
+          <h4 class="mt">Health</h4>
+          <pre class="code" id="healthOut"></pre>
+          <div class="row gap mt"><a class="btn sm" href="/docs" target="_blank">OpenAPI docs ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- detail modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="card-h"><h3 id="mTitle"></h3><button class="btn ghost sm" id="mClose">✕</button></div>
+    <div class="modal-body">
+      <div class="viewer">
+        <div class="canvas-wrap"><canvas id="mCanvas"></canvas></div>
+        <div class="row gap wrap mt">
+          <label class="toggle"><input type="checkbox" id="mBoxes" checked /> Boxes</label>
+          <label class="toggle"><input type="checkbox" id="mHeat" /> Explanation heat-map</label>
+          <button class="btn sm" id="mExplain">◉ Explain top detection</button>
+        </div>
+        <div class="muted small mt" id="mExplainInfo"></div>
+      </div>
+      <div class="detail" id="mDetail"></div>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>

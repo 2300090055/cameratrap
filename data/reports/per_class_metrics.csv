@@ -1,0 +1,9 @@
+species,rare,support,recall,recall_lo,recall_hi,precision,ap
+elephant,False,9,77.78,45.26,93.68,100.0,0.8993
+giraffe,False,6,100.0,60.97,100.0,100.0,1.0
+impala,False,24,83.33,64.15,93.32,76.92,0.895
+leopard,True,8,62.5,30.57,86.32,55.56,0.6086
+pangolin,True,9,33.33,12.06,64.58,100.0,0.8252
+warthog,False,15,100.0,79.61,100,78.95,0.9889
+wild_dog,True,11,45.45,21.27,71.99,83.33,0.6102
+zebra,False,14,100.0,78.47,100,100.0,1.0

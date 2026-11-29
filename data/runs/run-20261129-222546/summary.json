@@ -1,0 +1,712 @@
+{
+ "run_id": "run-20261129-222546",
+ "created": "2026-11-29T22:26:21",
+ "bundle": {
+  "app": "1.0.0-cp1",
+  "classifier": "linear_probe",
+  "checksum": "92ce6f7c658bafc8",
+  "detector": "lightweight-bgsub-v1",
+  "config": {
+   "detector_backend": "auto",
+   "det_conf_threshold": 0.3,
+   "min_box_area_frac": 0.004,
+   "diff_threshold": 34.0,
+   "classifier_approach": "auto",
+   "abstain_threshold": 0.55,
+   "rare_abstain_threshold": 0.7,
+   "rare_candidate_p": 0.1,
+   "rare_always_review": true,
+   "night_brightness": 55.0,
+   "blur_laplacian_var": 5.0,
+   "occlusion_frac": 0.22,
+   "manual_seconds_per_image": 7.5,
+   "verify_seconds_per_image": 2.0,
+   "seed": 1337,
+   "extra": {}
+  },
+  "config_fingerprint": "d7eec1a4c912",
+  "feature_version": "crop-embed-v1",
+  "corpus_sha256": "fbe855e663d586d997692a73c36f7c8a7569ee4b8840d7eb85b529c492211ca7",
+  "run_id": "run-20261129-222546"
+ },
+ "dataset_validation": {
+  "ok": true,
+  "errors": [],
+  "n_errors": 0,
+  "warnings": [],
+  "max_bbox_roundtrip_px": 0.0,
+  "site_splits": {
+   "S01": [
+    "train"
+   ],
+   "S02": [
+    "train"
+   ],
+   "S03": [
+    "train"
+   ],
+   "S04": [
+    "train"
+   ],
+   "S05": [
+    "val"
+   ],
+   "S06": [
+    "test"
+   ],
+   "S07": [
+    "test"
+   ]
+  }
+ },
+ "selection": {
+  "selected": "linear_probe",
+  "rule": "max val macro-recall; within 1.0 pt -> lower latency",
+  "comparison": {
+   "linear_probe": {
+    "val_top1": 91.23,
+    "val_macro_recall": 87.36,
+    "val_rare_recall": 72.22,
+    "train_seconds": 0.058,
+    "infer_ms_per_crop": 0.2488,
+    "model_kb": 13.0,
+    "n_train_crops": 397
+   },
+   "mlp_finetune": {
+    "val_top1": 87.72,
+    "val_macro_recall": 83.47,
+    "val_rare_recall": 65.56,
+    "train_seconds": 0.243,
+    "infer_ms_per_crop": 0.298,
+    "model_kb": 579.0,
+    "n_train_crops": 397
+   }
+  }
+ },
+ "metrics": {
+  "n_images": 200,
+  "n_animal_frames": 96,
+  "empty_filter": {
+   "accuracy": {
+    "value": 97.0,
+    "lo": 93.61,
+    "hi": 98.62,
+    "k": 194,
+    "n": 200
+   },
+   "confusion": {
+    "tp": 90,
+    "fp": 0,
+    "fn": 6,
+    "tn": 104
+   },
+   "animal_recall": {
+    "value": 93.75,
+    "lo": 87.03,
+    "hi": 97.1,
+    "k": 90,
+    "n": 96
+   },
+   "empty_precision": {
+    "value": 94.55,
+    "lo": 88.61,
+    "hi": 97.48,
+    "k": 104,
+    "n": 110
+   },
+   "detector_ap50": 0.859
+  },
+  "species": {
+   "mAP": 85.53,
+   "mAP_ci95": [
+    79.48,
+    90.92
+   ],
+   "top1_accuracy": {
+    "value": 78.12,
+    "lo": 68.86,
+    "hi": 85.22,
+    "k": 75,
+    "n": 96
+   },
+   "macro_recall": 75.3,
+   "rare_recall": {
+    "value": 46.43,
+    "lo": 29.53,
+    "hi": 64.19,
+    "k": 13,
+    "n": 28
+   },
+   "rare_macro_recall": 47.09,
+   "per_class": {
+    "elephant": {
+     "support": 9,
+     "recall": {
+      "value": 77.78,
+      "lo": 45.26,
+      "hi": 93.68,
+      "k": 7,
+      "n": 9
+     },
+     "precision": {
+      "value": 100.0,
+      "lo": 64.57,
+      "hi": 100,
+      "k": 7,
+      "n": 7
+     },
+     "ap": 0.8993,
+     "rare": false
+    },
+    "giraffe": {
+     "support": 6,
+     "recall": {
+      "value": 100.0,
+      "lo": 60.97,
+      "hi": 100.0,
+      "k": 6,
+      "n": 6
+     },
+     "precision": {
+      "value": 100.0,
+      "lo": 60.97,
+      "hi": 100.0,
+      "k": 6,
+      "n": 6
+     },
+     "ap": 1.0,
+     "rare": false
+    },
+    "impala": {
+     "support": 24,
+     "recall": {
+      "value": 83.33,
+      "lo": 64.15,
+      "hi": 93.32,
+      "k": 20,
+      "n": 24
+     },
+     "precision": {
+      "value": 76.92,
+      "lo": 57.95,
+      "hi": 88.97,
+      "k": 20,
+      "n": 26
+     },
+     "ap": 0.895,
+     "rare": false
+    },
+    "leopard": {
+     "support": 8,
+     "recall": {
+      "value": 62.5,
+      "lo": 30.57,
+      "hi": 86.32,
+      "k": 5,
+      "n": 8
+     },
+     "precision": {
+      "value": 50.0,
+      "lo": 23.66,
+      "hi": 76.34,
+      "k": 5,
+      "n": 10
+     },
+     "ap": 0.6065,
+     "rare": true
+    },
+    "pangolin": {
+     "support": 9,
+     "recall": {
+      "value": 33.33,
+      "lo": 12.06,
+      "hi": 64.58,
+      "k": 3,
+      "n": 9
+     },
+     "precision": {
+      "value": 100.0,
+      "lo": 43.85,
+      "hi": 100,
+      "k": 3,
+      "n": 3
+     },
+     "ap": 0.8265,
+     "rare": true
+    },
+    "warthog": {
+     "support": 15,
+     "recall": {
+      "value": 100.0,
+      "lo": 79.61,
+      "hi": 100,
+      "k": 15,
+      "n": 15
+     },
+     "precision": {
+      "value": 83.33,
+      "lo": 60.78,
+      "hi": 94.16,
+      "k": 15,
+      "n": 18
+     },
+     "ap": 0.9889,
+     "rare": false
+    },
+    "wild_dog": {
+     "support": 11,
+     "recall": {
+      "value": 45.45,
+      "lo": 21.27,
+      "hi": 71.99,
+      "k": 5,
+      "n": 11
+     },
+     "precision": {
+      "value": 83.33,
+      "lo": 43.65,
+      "hi": 96.99,
+      "k": 5,
+      "n": 6
+     },
+     "ap": 0.6257,
+     "rare": true
+    },
+    "zebra": {
+     "support": 14,
+     "recall": {
+      "value": 100.0,
+      "lo": 78.47,
+      "hi": 100,
+      "k": 14,
+      "n": 14
+     },
+     "precision": {
+      "value": 100.0,
+      "lo": 78.47,
+      "hi": 100,
+      "k": 14,
+      "n": 14
+     },
+     "ap": 1.0,
+     "rare": false
+    }
+   },
+   "confusion": {
+    "rows": [
+     "elephant",
+     "giraffe",
+     "impala",
+     "leopard",
+     "pangolin",
+     "warthog",
+     "wild_dog",
+     "zebra"
+    ],
+    "cols": [
+     "elephant",
+     "giraffe",
+     "impala",
+     "leopard",
+     "pangolin",
+     "warthog",
+     "wild_dog",
+     "zebra",
+     "__missed__"
+    ],
+    "matrix": [
+     [
+      7,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      20,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      2,
+      5,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      2,
+      3,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      5,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0
+     ]
+    ]
+   }
+  },
+  "operational": {
+   "silent_error_rate": {
+    "value": 0.0,
+    "lo": 0,
+    "hi": 1.88,
+    "k": 0,
+    "n": 200
+   },
+   "critical_scene_failure_rate": {
+    "value": 0.0,
+    "lo": 0,
+    "hi": 4.69,
+    "k": 0,
+    "n": 78
+   },
+   "critical_scene_raw_error_rate": {
+    "value": 42.86,
+    "lo": 29.12,
+    "hi": 57.79,
+    "k": 18,
+    "n": 42
+   },
+   "abstention_rate": {
+    "value": 52.08,
+    "lo": 42.2,
+    "hi": 61.8,
+    "k": 50,
+    "n": 96
+   },
+   "auto_label_precision": {
+    "value": 100.0,
+    "lo": 91.24,
+    "hi": 100,
+    "k": 40,
+    "n": 40
+   }
+  },
+  "condition_slices": {
+   "blur": {
+    "images": 14,
+    "empty_filter_accuracy": {
+     "value": 100.0,
+     "lo": 78.47,
+     "hi": 100,
+     "k": 14,
+     "n": 14
+    },
+    "species_recall": {
+     "value": 50.0,
+     "lo": 21.52,
+     "hi": 78.48,
+     "k": 4,
+     "n": 8
+    },
+    "silent_errors": 0
+   },
+   "day": {
+    "images": 122,
+    "empty_filter_accuracy": {
+     "value": 100.0,
+     "lo": 96.95,
+     "hi": 100.0,
+     "k": 122,
+     "n": 122
+    },
+    "species_recall": {
+     "value": 94.44,
+     "lo": 84.89,
+     "hi": 98.09,
+     "k": 51,
+     "n": 54
+    },
+    "silent_errors": 0
+   },
+   "night": {
+    "images": 50,
+    "empty_filter_accuracy": {
+     "value": 88.0,
+     "lo": 76.19,
+     "hi": 94.38,
+     "k": 44,
+     "n": 50
+    },
+    "species_recall": {
+     "value": 50.0,
+     "lo": 29.93,
+     "hi": 70.07,
+     "k": 10,
+     "n": 20
+    },
+    "silent_errors": 0
+   },
+   "occlusion": {
+    "images": 14,
+    "empty_filter_accuracy": {
+     "value": 100.0,
+     "lo": 78.47,
+     "hi": 100,
+     "k": 14,
+     "n": 14
+    },
+    "species_recall": {
+     "value": 71.43,
+     "lo": 45.35,
+     "hi": 88.28,
+     "k": 10,
+     "n": 14
+    },
+    "silent_errors": 0
+   }
+  },
+  "rare_recall_by_condition": {
+   "blur": {
+    "value": 0.0,
+    "lo": 0,
+    "hi": 48.99,
+    "k": 0,
+    "n": 4
+   },
+   "day": {
+    "value": 78.57,
+    "lo": 52.41,
+    "hi": 92.43,
+    "k": 11,
+    "n": 14
+   },
+   "night": {
+    "value": 0.0,
+    "lo": 0,
+    "hi": 43.45,
+    "k": 0,
+    "n": 5
+   },
+   "occlusion": {
+    "value": 40.0,
+    "lo": 11.76,
+    "hi": 76.93,
+    "k": 2,
+    "n": 5
+   }
+  },
+  "cross_condition_gap_pct": 44.44,
+  "latency_ms": {
+   "p50": 5.475,
+   "p95": 9.441,
+   "p99": 11.655,
+   "mean": 5.93,
+   "n": 200
+  }
+ },
+ "metrics_all_approaches": {
+  "linear_probe": {
+   "mAP": 85.53,
+   "macro_recall": 75.3,
+   "rare_recall": 46.43,
+   "top1": 78.12,
+   "empty_filter_accuracy": 97.0,
+   "critical_scene_failure_rate": 0.0
+  },
+  "mlp_finetune": {
+   "mAP": 81.07,
+   "macro_recall": 71.67,
+   "rare_recall": 46.43,
+   "top1": 73.96,
+   "empty_filter_accuracy": 97.0,
+   "critical_scene_failure_rate": 0.0
+  }
+ },
+ "oracle": {
+  "values": {
+   "empty_filter_accuracy": 97.0,
+   "per_class_recall": {
+    "leopard": 62.5,
+    "pangolin": 33.33,
+    "wild_dog": 45.45,
+    "impala": 83.33,
+    "warthog": 100.0,
+    "elephant": 77.78,
+    "zebra": 100.0,
+    "giraffe": 100.0
+   }
+  },
+  "agree": true,
+  "differences": []
+ },
+ "latency": {
+  "per_condition": {
+   "day": {
+    "p50": 26.953,
+    "p95": 30.765,
+    "p99": 32.35,
+    "mean": 27.329,
+    "n": 30
+   },
+   "night": {
+    "p50": 26.591,
+    "p95": 33.93,
+    "p99": 34.975,
+    "mean": 27.327,
+    "n": 30
+   },
+   "blur": {
+    "p50": 31.119,
+    "p95": 42.081,
+    "p99": 45.408,
+    "mean": 32.299,
+    "n": 30
+   },
+   "occlusion": {
+    "p50": 28.546,
+    "p95": 40.907,
+    "p99": 44.712,
+    "mean": 29.597,
+    "n": 30
+   }
+  },
+  "failures": 0,
+  "trials_per_condition": 30,
+  "clock": "time.perf_counter (monotonic)"
+ },
+ "time_saved": {
+  "images": 200,
+  "baseline_s": 1500.0,
+  "assisted_s": 539.0,
+  "saved_s": 961.0,
+  "saved_pct": 64.07,
+  "status_counts": {
+   "empty": 68,
+   "empty_review": 42,
+   "auto": 40,
+   "review": 50
+  },
+  "assumptions": {
+   "manual_seconds_per_image": 7.5,
+   "verify_seconds_per_image": 2.0
+  },
+  "human_seconds_per_image": {
+   "p50": 2.0,
+   "p95": 7.5,
+   "p99": 7.5,
+   "mean": 2.695,
+   "n": 200
+  }
+ },
+ "resource_profile": {
+  "wall_seconds_total": 35.09,
+  "peak_rss_mb": 0.0,
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "cpu_count": 12,
+  "gpu": "none (CPU envelope)",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "libs": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "pillow": "13.0.0"
+  },
+  "detector": "lightweight-bgsub-v1",
+  "classifier": "linear_probe@92ce6f7c658bafc8",
+  "model_kb": 13.0,
+  "train_seconds": 0.058,
+  "images_processed": 700
+ },
+ "failure_log_count": 21,
+ "n_detected_training_crops": 184,
+ "kpi_baseline": {
+  "KPI-1 recall on rare species (%)": {
+   "value": 46.43,
+   "lo": 29.53,
+   "hi": 64.19,
+   "k": 13,
+   "n": 28
+  },
+  "KPI-2 empty-frame filter accuracy (%)": {
+   "value": 97.0,
+   "lo": 93.61,
+   "hi": 98.62,
+   "k": 194,
+   "n": 200
+  },
+  "KPI-3 time saved (% of manual review)": 64.07,
+  "KPI-3 assisted human seconds / image p95": 7.5,
+  "KPI-4 critical-scene failure rate (%)": {
+   "value": 0.0,
+   "lo": 0,
+   "hi": 4.69,
+   "k": 0,
+   "n": 78
+  },
+  "KPI-5 cross-condition performance gap (%)": 44.44,
+  "KPI-6 inference latency p95 (ms, worst condition)": 42.08,
+  "mAP (%)": 85.53,
+  "macro recall (%)": 75.3,
+  "CP2 targets": {
+   "KPI-1": "\u2265 baseline + 3 pp",
+   "KPI-2": "\u2265 baseline + 3 pp or within 1 pp with \u226520% resource gain",
+   "KPI-3": "p95 \u2264 0.80 \u00d7 baseline",
+   "KPI-4": "\u2264 0.80 \u00d7 baseline, no critical condition worse",
+   "KPI-5": "\u2264 0.80 \u00d7 baseline",
+   "KPI-6": "p95 \u2264 0.80 \u00d7 baseline"
+  }
+ }
+}

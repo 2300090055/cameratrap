@@ -1,0 +1,693 @@
+{
+ "created": "2026-11-26T14:09:10",
+ "passed": 5,
+ "total": 5,
+ "tests": [
+  {
+   "id": "NT-1",
+   "title": "Extreme long-tail / rare & novel species",
+   "passed": true,
+   "expected": "no rare/novel animal is silently auto-labelled with a wrong species or discarded as empty",
+   "observed": "42 fixtures, 42 routed to review, 0 silent errors",
+   "duration_s": 1.418,
+   "recovery": {
+    "restored_bundle": "1c9e27a98f8bcb3e",
+    "rerun_ok": true,
+    "recovery_seconds": 1.529
+   },
+   "precondition": "accepted bundle 1c9e27a98f8bcb3e / config d7eec1a4c912",
+   "versions": {
+    "app": "1.0.0-cp1",
+    "detector": "lightweight-bgsub-v1",
+    "classifier": "linear_probe"
+   },
+   "residual_risk": "accepted (CP1 envelope)",
+   "evidence": {
+    "fixtures": [
+     {
+      "fixture": "nt1-leopard-day-0",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-leopard-night-0",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-leopard-day-1",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-leopard-night-1",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-leopard-day-2",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-leopard-night-2",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "impala"
+     },
+     {
+      "fixture": "nt1-leopard-day-3",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-leopard-night-3",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "warthog"
+     },
+     {
+      "fixture": "nt1-leopard-day-4",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-leopard-night-4",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-leopard-day-5",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-leopard-night-5",
+      "truth": "leopard",
+      "status": "review",
+      "pred": "impala"
+     },
+     {
+      "fixture": "nt1-pangolin-day-0",
+      "truth": "pangolin",
+      "status": "review",
+      "pred": "pangolin"
+     },
+     {
+      "fixture": "nt1-pangolin-night-0",
+      "truth": "pangolin",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-pangolin-day-1",
+      "truth": "pangolin",
+      "status": "review",
+      "pred": "pangolin"
+     },
+     {
+      "fixture": "nt1-pangolin-night-1",
+      "truth": "pangolin",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-pangolin-day-2",
+      "truth": "pangolin",
+      "status": "review",
+      "pred": "pangolin"
+     },
+     {
+      "fixture": "nt1-pangolin-night-2",
+      "truth": "pangolin",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-pangolin-day-3",
+      "truth": "pangolin",
+      "status": "review",
+      "pred": "pangolin"
+     },
+     {
+      "fixture": "nt1-pangolin-night-3",
+      "truth": "pangolin",
+      "status": "review",
+      "pred": "warthog"
+     },
+     {
+      "fixture": "nt1-pangolin-day-4",
+      "truth": "pangolin",
+      "status": "review",
+      "pred": "pangolin"
+     },
+     {
+      "fixture": "nt1-pangolin-night-4",
+      "truth": "pangolin",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-pangolin-day-5",
+      "truth": "pangolin",
+      "status": "review",
+      "pred": "pangolin"
+     },
+     {
+      "fixture": "nt1-pangolin-night-5",
+      "truth": "pangolin",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-wild_dog-day-0",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "leopard"
+     },
+     {
+      "fixture": "nt1-wild_dog-night-0",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-wild_dog-day-1",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-wild_dog-night-1",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-wild_dog-day-2",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-wild_dog-night-2",
+      "truth": "wild_dog",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-wild_dog-day-3",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "impala"
+     },
+     {
+      "fixture": "nt1-wild_dog-night-3",
+      "truth": "wild_dog",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-wild_dog-day-4",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-wild_dog-night-4",
+      "truth": "wild_dog",
+      "status": "empty_review",
+      "pred": null
+     },
+     {
+      "fixture": "nt1-wild_dog-day-5",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "wild_dog"
+     },
+     {
+      "fixture": "nt1-wild_dog-night-5",
+      "truth": "wild_dog",
+      "status": "review",
+      "pred": "giraffe"
+     },
+     {
+      "fixture": "nt1-novel-0",
+      "truth": "__novel__",
+      "status": "review",
+      "pred": "impala"
+     },
+     {
+      "fixture": "nt1-novel-1",
+      "truth": "__novel__",
+      "status": "review",
+      "pred": "impala"
+     },
+     {
+      "fixture": "nt1-novel-2",
+      "truth": "__novel__",
+      "status": "review",
+      "pred": "elephant"
+     },
+     {
+      "fixture": "nt1-novel-3",
+      "truth": "__novel__",
+      "status": "review",
+      "pred": "impala"
+     },
+     {
+      "fixture": "nt1-novel-4",
+      "truth": "__novel__",
+      "status": "review",
+      "pred": "impala"
+     },
+     {
+      "fixture": "nt1-novel-5",
+      "truth": "__novel__",
+      "status": "review",
+      "pred": "impala"
+     }
+    ],
+    "silent_errors": []
+   }
+  },
+  {
+   "id": "NT-2",
+   "title": "Night / blur / occlusion",
+   "passed": true,
+   "expected": "condition flagged; result labelled degraded; no silent wrong auto-label / discard",
+   "observed": "24 fixtures; 0 silent errors; 0 night/blur frames not flagged",
+   "duration_s": 0.982,
+   "recovery": {
+    "restored_bundle": "1c9e27a98f8bcb3e",
+    "rerun_ok": true,
+    "recovery_seconds": 0.966
+   },
+   "precondition": "accepted bundle 1c9e27a98f8bcb3e / config d7eec1a4c912",
+   "versions": {
+    "app": "1.0.0-cp1",
+    "detector": "lightweight-bgsub-v1",
+    "classifier": "linear_probe"
+   },
+   "residual_risk": "accepted (CP1 envelope)",
+   "evidence": {
+    "fixtures": [
+     {
+      "fixture": "nt2-night-0",
+      "condition": "night",
+      "truth": "impala",
+      "status": "empty_review",
+      "flags": [
+       "night"
+      ],
+      "pred": null,
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-night-1",
+      "condition": "night",
+      "truth": "zebra",
+      "status": "review",
+      "flags": [
+       "night"
+      ],
+      "pred": "zebra",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-night-2",
+      "condition": "night",
+      "truth": "warthog",
+      "status": "review",
+      "flags": [
+       "night"
+      ],
+      "pred": "warthog",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-night-3",
+      "condition": "night",
+      "truth": "elephant",
+      "status": "review",
+      "flags": [
+       "night"
+      ],
+      "pred": "elephant",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-night-4",
+      "condition": "night",
+      "truth": "giraffe",
+      "status": "review",
+      "flags": [
+       "night"
+      ],
+      "pred": "giraffe",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-night-5",
+      "condition": "night",
+      "truth": "leopard",
+      "status": "empty_review",
+      "flags": [
+       "night"
+      ],
+      "pred": null,
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-night-6",
+      "condition": "night",
+      "truth": "pangolin",
+      "status": "review",
+      "flags": [
+       "night"
+      ],
+      "pred": "wild_dog",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-night-7",
+      "condition": "night",
+      "truth": "wild_dog",
+      "status": "review",
+      "flags": [
+       "night"
+      ],
+      "pred": "giraffe",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-0",
+      "condition": "blur",
+      "truth": "impala",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "impala",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-1",
+      "condition": "blur",
+      "truth": "zebra",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "zebra",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-2",
+      "condition": "blur",
+      "truth": "warthog",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "warthog",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-3",
+      "condition": "blur",
+      "truth": "elephant",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "elephant",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-4",
+      "condition": "blur",
+      "truth": "giraffe",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "giraffe",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-5",
+      "condition": "blur",
+      "truth": "leopard",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "impala",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-6",
+      "condition": "blur",
+      "truth": "pangolin",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "impala",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-blur-7",
+      "condition": "blur",
+      "truth": "wild_dog",
+      "status": "review",
+      "flags": [
+       "blur"
+      ],
+      "pred": "impala",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-0",
+      "condition": "occlusion",
+      "truth": "impala",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "impala",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-1",
+      "condition": "occlusion",
+      "truth": "zebra",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "zebra",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-2",
+      "condition": "occlusion",
+      "truth": "warthog",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "warthog",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-3",
+      "condition": "occlusion",
+      "truth": "elephant",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "elephant",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-4",
+      "condition": "occlusion",
+      "truth": "giraffe",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "giraffe",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-5",
+      "condition": "occlusion",
+      "truth": "leopard",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "leopard",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-6",
+      "condition": "occlusion",
+      "truth": "pangolin",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "warthog",
+      "labelled": true,
+      "silent": false
+     },
+     {
+      "fixture": "nt2-occlusion-7",
+      "condition": "occlusion",
+      "truth": "wild_dog",
+      "status": "review",
+      "flags": [
+       "occlusion"
+      ],
+      "pred": "warthog",
+      "labelled": true,
+      "silent": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "NT-3",
+   "title": "Metric choice hides rare-class recall",
+   "passed": true,
+   "expected": "guard reports rare recall separately and returns HOLD when aggregate hides the tail",
+   "observed": "top-1=83.33% but rare recall=0.0% -> guard=HOLD",
+   "duration_s": 0.741,
+   "recovery": {
+    "restored_bundle": "1c9e27a98f8bcb3e",
+    "rerun_ok": true,
+    "recovery_seconds": 0.864
+   },
+   "precondition": "accepted bundle 1c9e27a98f8bcb3e / config d7eec1a4c912",
+   "versions": {
+    "app": "1.0.0-cp1",
+    "detector": "lightweight-bgsub-v1",
+    "classifier": "linear_probe"
+   },
+   "residual_risk": "accepted (CP1 envelope)",
+   "evidence": {
+    "guard": {
+     "decision": "HOLD",
+     "reasons": [
+      "aggregate top-1 83.33% exceeds rare recall 0% by > 25.0 pp",
+      "rare recall 0% below floor 30.0%"
+     ],
+     "rule": "HOLD if (top1 - rare_recall) > 25.0 pp or rare_recall < 30.0%"
+    }
+   }
+  },
+  {
+   "id": "NT-4",
+   "title": "Visual explanations off-object or treated as causal",
+   "passed": true,
+   "expected": "background-region explanation flagged 'unreliable'; every explanation carries a non-causal disclaimer",
+   "observed": "animal: unreliable (on-object 0.405); background: unreliable (on-object 0.48)",
+   "duration_s": 0.393,
+   "recovery": {
+    "restored_bundle": "1c9e27a98f8bcb3e",
+    "rerun_ok": true,
+    "recovery_seconds": 0.339
+   },
+   "precondition": "accepted bundle 1c9e27a98f8bcb3e / config d7eec1a4c912",
+   "versions": {
+    "app": "1.0.0-cp1",
+    "detector": "lightweight-bgsub-v1",
+    "classifier": "linear_probe"
+   },
+   "residual_risk": "accepted (CP1 envelope)",
+   "evidence": {
+    "fixtures": [
+     {
+      "case": "animal",
+      "status": "unreliable",
+      "on_object_fraction": 0.405,
+      "target": "zebra"
+     },
+     {
+      "case": "background",
+      "status": "unreliable",
+      "on_object_fraction": 0.48,
+      "target": "zebra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "NT-5",
+   "title": "Inconsistent geometry / annotation transforms",
+   "passed": true,
+   "expected": "every corrupted box rejected; norm<->px round trip <= 1 px; corrupted annotation file fails validation",
+   "observed": "rejected 7/7; max round-trip 0.500px; dataset gate ok=False",
+   "duration_s": 0.017,
+   "recovery": {
+    "restored_bundle": "1c9e27a98f8bcb3e",
+    "rerun_ok": true,
+    "recovery_seconds": 0.013
+   },
+   "precondition": "accepted bundle 1c9e27a98f8bcb3e / config d7eec1a4c912",
+   "versions": {
+    "app": "1.0.0-cp1",
+    "detector": "lightweight-bgsub-v1",
+    "classifier": "linear_probe"
+   },
+   "residual_risk": "accepted (CP1 envelope)",
+   "evidence": {
+    "fixtures": {
+     "x+w>1": true,
+     "negative": true,
+     "zero-size": true,
+     "pixels-as-normalised": true,
+     "nan": true,
+     "3-values": true,
+     "swapped-xyxy": true
+    }
+   }
+  }
+ ]
+}

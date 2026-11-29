@@ -1,0 +1,309 @@
+[
+ {
+  "image_id": "S06_0001",
+  "site": "S06",
+  "condition": "night",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "leopard",
+  "observed": "impala",
+  "confidence": 0.4514,
+  "status": "review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0003",
+  "site": "S06",
+  "condition": "occlusion",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "pangolin",
+  "observed": "impala",
+  "confidence": 0.7105,
+  "status": "review",
+  "flags": [
+   "occlusion"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0004",
+  "site": "S06",
+  "condition": "occlusion",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "pangolin",
+  "observed": "leopard",
+  "confidence": 0.3567,
+  "status": "review",
+  "flags": [],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0005",
+  "site": "S06",
+  "condition": "blur",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "pangolin",
+  "observed": "impala",
+  "confidence": 0.5543,
+  "status": "review",
+  "flags": [
+   "blur"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0006",
+  "site": "S06",
+  "condition": "blur",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "wild_dog",
+  "observed": "impala",
+  "confidence": 0.7988,
+  "status": "review",
+  "flags": [
+   "blur"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0007",
+  "site": "S06",
+  "condition": "night",
+  "kind": "DEGRADED_MISS_ROUTED_TO_REVIEW",
+  "expected": "wild_dog",
+  "observed": null,
+  "confidence": 0.0,
+  "status": "empty_review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0011",
+  "site": "S06",
+  "condition": "night",
+  "kind": "DEGRADED_MISS_ROUTED_TO_REVIEW",
+  "expected": "impala",
+  "observed": null,
+  "confidence": 0.0,
+  "status": "empty_review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0020",
+  "site": "S06",
+  "condition": "night",
+  "kind": "DEGRADED_MISS_ROUTED_TO_REVIEW",
+  "expected": "elephant",
+  "observed": null,
+  "confidence": 0.0,
+  "status": "empty_review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0041",
+  "site": "S06",
+  "condition": "night",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "elephant",
+  "observed": "leopard",
+  "confidence": 0.6552,
+  "status": "review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S06_0062",
+  "site": "S06",
+  "condition": "blur",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "leopard",
+  "observed": "impala",
+  "confidence": 0.8816,
+  "status": "review",
+  "flags": [
+   "blur"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0002",
+  "site": "S07",
+  "condition": "night",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "leopard",
+  "observed": "wild_dog",
+  "confidence": 0.5159,
+  "status": "review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0003",
+  "site": "S07",
+  "condition": "day",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "pangolin",
+  "observed": "leopard",
+  "confidence": 0.4331,
+  "status": "review",
+  "flags": [],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0005",
+  "site": "S07",
+  "condition": "day",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "pangolin",
+  "observed": "warthog",
+  "confidence": 0.3622,
+  "status": "review",
+  "flags": [],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0006",
+  "site": "S07",
+  "condition": "night",
+  "kind": "DEGRADED_MISS_ROUTED_TO_REVIEW",
+  "expected": "wild_dog",
+  "observed": null,
+  "confidence": 0.0,
+  "status": "empty_review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0007",
+  "site": "S07",
+  "condition": "day",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "wild_dog",
+  "observed": "leopard",
+  "confidence": 0.9743,
+  "status": "review",
+  "flags": [],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0044",
+  "site": "S07",
+  "condition": "night",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "wild_dog",
+  "observed": "warthog",
+  "confidence": 0.3898,
+  "status": "review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0050",
+  "site": "S07",
+  "condition": "occlusion",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "impala",
+  "observed": "warthog",
+  "confidence": 0.4722,
+  "status": "review",
+  "flags": [
+   "occlusion"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0068",
+  "site": "S07",
+  "condition": "night",
+  "kind": "DEGRADED_MISS_ROUTED_TO_REVIEW",
+  "expected": "impala",
+  "observed": null,
+  "confidence": 0.0,
+  "status": "empty_review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0092",
+  "site": "S07",
+  "condition": "occlusion",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "wild_dog",
+  "observed": "leopard",
+  "confidence": 0.4055,
+  "status": "review",
+  "flags": [
+   "occlusion"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0095",
+  "site": "S07",
+  "condition": "blur",
+  "kind": "ABSTAINED_WRONG (caught)",
+  "expected": "pangolin",
+  "observed": "impala",
+  "confidence": 0.5253,
+  "status": "review",
+  "flags": [
+   "blur"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ },
+ {
+  "image_id": "S07_0098",
+  "site": "S07",
+  "condition": "night",
+  "kind": "DEGRADED_MISS_ROUTED_TO_REVIEW",
+  "expected": "impala",
+  "observed": null,
+  "confidence": 0.0,
+  "status": "empty_review",
+  "flags": [
+   "night"
+  ],
+  "config": "d7eec1a4c912",
+  "classifier": "linear_probe@92ce6f7c658bafc8"
+ }
+]

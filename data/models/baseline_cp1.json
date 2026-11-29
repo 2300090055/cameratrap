@@ -1,0 +1,37 @@
+{
+ "KPI-1 recall on rare species (%)": {
+  "value": 46.43,
+  "lo": 29.53,
+  "hi": 64.19,
+  "k": 13,
+  "n": 28
+ },
+ "KPI-2 empty-frame filter accuracy (%)": {
+  "value": 97.0,
+  "lo": 93.61,
+  "hi": 98.62,
+  "k": 194,
+  "n": 200
+ },
+ "KPI-3 time saved (% of manual review)": 64.07,
+ "KPI-3 assisted human seconds / image p95": 7.5,
+ "KPI-4 critical-scene failure rate (%)": {
+  "value": 0.0,
+  "lo": 0,
+  "hi": 4.69,
+  "k": 0,
+  "n": 78
+ },
+ "KPI-5 cross-condition performance gap (%)": 44.44,
+ "KPI-6 inference latency p95 (ms, worst condition)": 42.08,
+ "mAP (%)": 85.53,
+ "macro recall (%)": 75.3,
+ "CP2 targets": {
+  "KPI-1": "\u2265 baseline + 3 pp",
+  "KPI-2": "\u2265 baseline + 3 pp or within 1 pp with \u226520% resource gain",
+  "KPI-3": "p95 \u2264 0.80 \u00d7 baseline",
+  "KPI-4": "\u2264 0.80 \u00d7 baseline, no critical condition worse",
+  "KPI-5": "\u2264 0.80 \u00d7 baseline",
+  "KPI-6": "p95 \u2264 0.80 \u00d7 baseline"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "wall_seconds_total": 29.44,
+ "peak_rss_mb": 649.6,
+ "cpu": "x86_64",
+ "cpu_count": 4,
+ "gpu": "none (CPU envelope)",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "libs": {
+  "numpy": "2.5.3",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.18.1",
+  "pillow": "13.0.0"
+ },
+ "detector": "lightweight-bgsub-v1",
+ "classifier": "linear_probe@1c9e27a98f8bcb3e",
+ "model_kb": 13.0,
+ "train_seconds": 0.04,
+ "images_processed": 700
+}
